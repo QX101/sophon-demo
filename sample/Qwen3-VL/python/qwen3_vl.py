@@ -181,8 +181,10 @@ class Qwen3_VL():
         self.num_deepstack = 3
         self.deepstack_buffers = []
         self.vit_run =False
+        # Get the shape of embedding output tensor to ensure consistency
+        embed_shape = self.output_tensors[self.name_embed][0].shape()
         for i in range(self.num_deepstack):
-            self.deepstack_buffers.append(sail.Tensor(self.handle, [1,1024,self.hidden_size], sail.Dtype.BM_BFLOAT16, False, True))
+            self.deepstack_buffers.append(sail.Tensor(self.handle, embed_shape, sail.Dtype.BM_BFLOAT16, False, True))
 
         with open(str(config_dir + '/config.json'), 'r') as f:
             self.config = json.load(f)
